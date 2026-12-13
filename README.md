@@ -4,6 +4,30 @@ Aplicación web para consultar precios de productos en un kiosco. Está desarrol
 
 **Producción** · [Abrir Mi Kiosco](https://mi-kiosco-nine.vercel.app/)
 
+## Probalo en el navegador
+
+1. Abrí la [demo pública](https://mi-kiosco-nine.vercel.app/) y buscá por nombre en **Productos**.
+2. Abrí un producto del catálogo para consultar su precio.
+3. Entrá en **Escanear**, elegí el ingreso manual y pegá un código disponible en tu catálogo de prueba. En el recorrido automatizado se usa `7790895000997`.
+
+![Búsqueda de productos en la vista móvil](docs/catalogo-movil.png)
+
+[Video corto de administración con datos ficticios](docs/administracion.webm). El video muestra acceso, alta de un producto y confirmación de guardado. La prueba intercepta autenticación y catálogo. No usa credenciales ni datos de producción.
+
+### Una decisión técnica
+
+La consulta de precios es pública. Supabase Auth identifica al operador y PostgreSQL comprueba su permiso en la [migración de RLS](supabase/migrations/20261119013125_authorize_product_admins.sql). La interfaz muestra las acciones de administración según la sesión, y la base de datos controla las escrituras.
+
+### Pruebas y CI
+
+GitHub Actions ejecuta Oxlint, pruebas unitarias, TypeScript, el build y Playwright en Chromium móvil. La suite de navegador prueba búsqueda, código manual, recuperación ante un fallo y acceso a administración. Las respuestas de Supabase son datos locales de prueba.
+
+```bash
+npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
 ## Ejecutar el proyecto
 
 Usá Node.js 22.12 o posterior dentro de la rama 22 y ejecutá estos comandos desde la carpeta del proyecto.
